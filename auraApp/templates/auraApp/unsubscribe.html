@@ -1,0 +1,18 @@
+{% extends "auraApp/base.html" %}{% load aura %}
+{% block title %}{% tr "Unsubscribe" "Cancelar suscripción" %} | {{ sitio.nombre }}{% endblock %}
+{% block robots %}noindex, nofollow{% endblock %}{% block hreflang %}{% endblock %}
+{% block body_class %}sin-portada{% endblock %}
+{% block newsletter %}{% endblock %}
+{% block body %}
+<section class="bloque"><div class="caja caja-angosta centrado">
+{% if sub.activo %}
+    <h1>{% tr "Stop event emails?" "¿Dejar de recibir correos?" %}</h1>
+    <p>{% tr "You will no longer get event emails at" "Ya no enviaremos correos de eventos a" %} {{ sub.email }}.</p>
+    <form method="post">{% csrf_token %}<button type="submit" class="boton boton-lleno">{% tr "Unsubscribe" "Cancelar suscripción" %}</button></form>
+{% else %}
+    <h1>{% tr "You are unsubscribed" "Suscripción cancelada" %}</h1>
+    <p>{% tr "We will not send you more event emails." "Ya no te enviaremos correos de eventos." %}</p>
+    <p><a class="boton" href="{% url 'home' %}">{% tr "Go to home" "Ir al inicio" %}</a></p>
+{% endif %}
+</div></section>
+{% endblock %}

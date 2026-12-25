@@ -1,0 +1,11 @@
+{% load aura %}
+<section class="visita" id="visit" aria-labelledby="visita-titulo"><div class="caja visita-grid">
+    <div>
+        <h2 id="visita-titulo">{{ sec|campo:"title"|default:"Aura" }}</h2>
+        {% include "auraApp/partials/_horario.html" %}
+        <p>{{ sitio.direccion }}, {{ sitio.colonia }},<br>{{ sitio.codigo_postal }} {{ sitio.estado }}, México</p>
+        {% if sitio|campo:"como_llegar" %}<p>{{ sitio|campo:"como_llegar" }}</p>{% endif %}
+        <p><a class="boton boton-claro" href="{% if sitio.url_reservas %}{{ sitio.url_reservas }}{% else %}{% url 'contact' %}#contact-form{% endif %}">{% tr "Reserve a table" "Reservar mesa" %}</a></p>
+    </div>
+    {% if sitio.maps_embed_url %}<iframe class="mapa" src="{{ sitio.maps_embed_url }}" title="{% tr 'Map to Aura Beach Club' 'Mapa para llegar a Aura Beach Club' %}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>{% endif %}
+</div></section>

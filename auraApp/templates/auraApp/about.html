@@ -1,0 +1,26 @@
+{% extends "auraApp/base.html" %}{% load aura %}
+{% block title %}{% tr "About Aura Beach Club | Playa Careyeros, Punta Mita" "Nosotros | Aura Beach Club en Playa Careyeros, Punta Mita" %}{% endblock %}
+{% block og_title %}{% tr "About Aura Beach Club" "Sobre Aura Beach Club" %}{% endblock %}
+{% block description %}{% tr "Aura Beach Club brings dining, mixology and live DJ sets to Playa Careyeros, a quiet beach between Punta de Mita and Higuera Blanca, Nayarit." "Aura Beach Club reúne cocina, mixología y DJs en vivo en Playa Careyeros, una playa tranquila entre Punta de Mita e Higuera Blanca, Nayarit." %}{% endblock %}
+{% block og_description %}{% tr "Dining, mixology and live DJ sets on Playa Careyeros, Nayarit." "Cocina, mixología y DJs en vivo en Playa Careyeros, Nayarit." %}{% endblock %}
+{% block precarga %}{% precarga s.about_hero.image %}{% endblock %}
+{% block body %}
+{% tr "About us" "Nosotros" as respaldo %}{% include "auraApp/partials/_encabezado.html" with sec=s.about_hero %}
+{% if s.about_story %}{% with sec=s.about_story %}
+<section class="bloque" aria-labelledby="historia"><div class="caja mitad">
+    <div><h2 id="historia">{{ sec|campo:"title" }}</h2><div class="texto">{{ sec|campo:"body"|linebreaks }}</div>
+    {% if sec|campo:"button" %}<p><a class="boton" href="{% if sec.button_url %}{{ sec.button_url }}{% else %}{% url 'menu' %}{% endif %}">{{ sec|campo:"button" }}</a></p>{% endif %}</div>
+    {% foto sec.image "4:5" sizes="(max-width: 800px) 92vw, 560px" alt=sec|campo:"image_alt" anchos="480,800,1120" %}
+</div></section>{% endwith %}{% endif %}
+{% if espacios %}
+<section class="banda" aria-labelledby="espacios"><div class="caja">
+    <h2 id="espacios" class="centrado">{{ s.home_spaces|campo:"title"|default:"Aura" }}</h2>
+    <ul class="espacios-lista">{% for e in espacios %}<li>{% foto e.image "4:5" sizes="(max-width: 640px) 92vw, (max-width: 1000px) 45vw, 280px" alt="" anchos="360,560,840" %}<h3>{{ e|campo:"name" }}</h3><p>{{ e|campo:"description" }}</p></li>{% endfor %}</ul>
+</div></section>{% endif %}
+{% if s.about_place %}{% with sec=s.about_place %}
+<section class="bloque" aria-labelledby="playa"><div class="caja mitad mitad-inversa">
+    <div><h2 id="playa">{{ sec|campo:"title" }}</h2><div class="texto">{{ sec|campo:"body"|linebreaks }}</div>
+    {% if sec|campo:"button" %}<p><a class="boton" href="{% if sec.button_url %}{{ sec.button_url }}{% else %}{% url 'contact' %}#visit{% endif %}">{{ sec|campo:"button" }}</a></p>{% endif %}</div>
+    {% foto sec.image "4:3" sizes="(max-width: 800px) 92vw, 560px" alt=sec|campo:"image_alt" anchos="480,800,1120" %}
+</div></section>{% endwith %}{% endif %}
+{% endblock %}

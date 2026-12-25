@@ -1,0 +1,27 @@
+{% load aura %}{% autoescape off %}# {{ sitio.nombre }}
+
+> {{ sitio.seo_description }}
+
+## Key facts
+- Address: {{ sitio.direccion }}, {{ sitio.colonia }}, {{ sitio.codigo_postal }} {{ sitio.estado }}, Mexico (Playa Careyeros, near Punta Mita)
+- Phone: {{ sitio.telefono }}
+- Reservations: {{ sitio.email_reservas }}
+- General email: {{ sitio.email }}
+- Languages: English, Spanish
+{% for h in horarios %}- {{ h|dia }}: {% if h.cerrado %}closed{% else %}{{ h.abre|hora }} to {{ h.cierra|hora }}{% endif %}
+{% endfor %}
+## Pages
+- [Home]({{ site_url }}{% url 'home' %})
+- [About us]({{ site_url }}{% url 'about' %})
+- [Menu with prices in MXN]({{ site_url }}{% url 'menu' %}): {% for c in categorias %}{{ c.name }}{% if not forloop.last %}, {% endif %}{% endfor %}
+- [Events]({{ site_url }}{% url 'events' %})
+- [Gallery]({{ site_url }}{% url 'gallery' %})
+- [Contact and reservations]({{ site_url }}{% url 'contact' %})
+- [Spanish version]({{ site_url }}/es/)
+{% if eventos %}
+## Upcoming events
+{% for e in eventos %}- {{ e.date|date:"Y-m-d" }}: [{{ e|campo:"title" }}]({{ site_url }}{{ e.get_absolute_url }})
+{% endfor %}{% endif %}{% if faqs %}
+## Questions
+{% for f in faqs %}- {{ f.question }} {{ f.answer }}
+{% endfor %}{% endif %}{% endautoescape %}

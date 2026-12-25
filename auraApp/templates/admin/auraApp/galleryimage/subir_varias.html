@@ -1,0 +1,12 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}
+<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Inicio</a> &rsaquo; <a href="{% url 'admin:auraApp_galleryimage_changelist' %}">Galería</a> &rsaquo; Subir varias fotos</div>
+{% endblock %}
+{% block content %}
+<p>Selecciona varias fotos a la vez. Se convierten a WebP y se reducen solas.</p>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <fieldset class="module aligned">{{ form.as_p }}</fieldset>
+    <div class="submit-row"><input type="submit" value="Subir fotos" class="default"></div>
+</form>
+{% endblock %}

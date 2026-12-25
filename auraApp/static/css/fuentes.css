@@ -1,0 +1,21 @@
+/* Fuentes de Aura Beach Club (static/fonts). Se enlaza solo en base.html, antes de aura.css.
+   El navegador usa el .woff2; si no lo encuentra, usa el .ttf. */
+
+/* Títulos: h1, h2, logo en texto y categorías del menú */
+@font-face{
+    font-family:"Transcend";
+    src:url(../fonts/Transcend-Black.woff2) format("woff2"),url(../fonts/Transcend-Black.ttf) format("truetype");
+    font-weight:900;font-style:normal;font-display:swap;
+}
+/* Descripciones y texto normal */
+@font-face{
+    font-family:"Gotham";
+    src:url(../fonts/GothamBook.woff2) format("woff2"),url(../fonts/GothamBook.ttf) format("truetype");
+    font-weight:400;font-style:normal;font-display:swap;
+}
+/* Subtítulos (h3), botones, precios y negritas */
+@font-face{
+    font-family:"Gotham";
+    src:url(../fonts/GothamBold.woff2) format("woff2"),url(../fonts/GothamBold.ttf) format("truetype");
+    font-weight:700;font-style:normal;font-display:swap;
+}

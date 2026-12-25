@@ -1,0 +1,13 @@
+{% load aura %}
+<footer class="pie">
+    <h2 class="sr-only">{{ sitio.nombre }}</h2>
+    <svg class="concha" aria-hidden="true"><use href="#i-concha"/></svg>
+    <nav aria-label="{% tr 'Footer' 'Pie de página' %}"><ul class="pie-links">{% include "auraApp/partials/_links.html" %}</ul></nav>
+    {% include "auraApp/partials/_redes.html" %}
+    <address>
+        {{ sitio.direccion }}, {{ sitio.colonia }}, {{ sitio.codigo_postal }} {{ sitio.estado }}, México<br>
+        <a href="tel:{{ sitio.telefono_link }}">{{ sitio.telefono }}</a> <a href="mailto:{{ sitio.email }}">{{ sitio.email }}</a>
+    </address>
+    <p class="legal">&copy; {% now "Y" %} {{ sitio.nombre }}. <a href="{% url 'privacy' %}">{% tr "Privacy notice" "Aviso de privacidad" %}</a>.
+    {% tr "Website by" "Desarrollado por" %} <a href="https://webdevelopermx.com" target="_blank" rel="noopener">Proyecto Digital</a>.</p>
+</footer>

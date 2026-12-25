@@ -1,0 +1,4 @@
+{% load aura %}
+<ul class="galeria" data-galeria>
+    {% for g in galeria %}<li class="d-{{ g.col_d }} m-{{ g.col_m }}"><a href="{{ g.image.url }}">{% foto g.image "" sizes="(max-width: 700px) 100vw, 66vw" alt=g|campo:"image_alt" anchos="480,800,1200" %}</a></li>{% endfor %}
+</ul>

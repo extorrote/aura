@@ -1,0 +1,2 @@
+{% comment %} Uso: include con etiqueta="contacto" {% endcomment %}
+<div class="mensajes" aria-live="polite">{% for m in messages %}{% if etiqueta in m.tags %}<p class="aviso{% if 'error' in m.tags %} aviso-error{% endif %}">{{ m }}</p>{% endif %}{% endfor %}</div>

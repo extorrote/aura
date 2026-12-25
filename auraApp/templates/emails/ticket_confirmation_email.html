@@ -1,0 +1,8 @@
+{% extends "emails/_base_email.html" %}{% load aura %}
+{% block contenido %}<p style="margin:0 0 16px;">{% if es %}Hola {{ compra.nombre }}, tu compra está confirmada.{% else %}Hi {{ compra.nombre }}, your purchase is confirmed.{% endif %}</p>
+{% include "emails/_datos_evento.html" %}
+<p style="margin:0 0 4px;">{% if es %}Folio{% else %}Code{% endif %}: <strong style="font-size:20px;letter-spacing:2px;">{{ compra.folio }}</strong></p>
+<p style="margin:0 0 4px;">{% if es %}Boletos{% else %}Tickets{% endif %}: {{ compra.cantidad }}</p>
+<p style="margin:0 0 16px;">Total: {{ compra.monto_total|pesos }} MXN</p>
+<p>{% if es %}Muestra este folio en la entrada.{% else %}Show this code at the door.{% endif %}</p>{% endblock %}
+{% block boton %}{% if es %}Ver el evento{% else %}See the event{% endif %}{% endblock %}

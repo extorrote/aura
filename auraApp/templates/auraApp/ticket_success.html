@@ -1,0 +1,22 @@
+{% extends "auraApp/base.html" %}{% load aura %}
+{% block title %}{% tr "Your tickets" "Tus boletos" %} | {{ sitio.nombre }}{% endblock %}
+{% block robots %}noindex, nofollow{% endblock %}{% block hreflang %}{% endblock %}
+{% block body_class %}sin-portada{% endblock %}
+{% block page_style %}{% if compra.estado == 'pendiente' %}<meta http-equiv="refresh" content="6">{% endif %}{% endblock %}
+{% block body %}
+<section class="bloque"><div class="caja caja-angosta centrado">
+{% if compra.estado == 'pagado' %}
+    <h1>{% tr "Your tickets are ready" "Tus boletos están listos" %}</h1>
+    <p>{{ titulo }}<br>{{ compra.event.date|fecha_larga }}</p>
+    <dl class="ficha"><div><dt>{% tr "Code" "Folio" %}</dt><dd>{{ compra.folio }}</dd></div><div><dt>{% tr "Tickets" "Boletos" %}</dt><dd>{{ compra.cantidad }}</dd></div><div><dt>Total</dt><dd>{{ compra.monto_total|pesos }} MXN</dd></div></dl>
+    <p>{% tr "We sent the confirmation to your email. Show the code at the door." "Enviamos la confirmación a tu correo. Muestra el folio en la entrada." %}</p>
+{% elif compra.estado == 'pendiente' %}
+    <h1>{% tr "Confirming your payment" "Confirmando tu pago" %}</h1>
+    <p>{% tr "This takes a few seconds. The page updates by itself." "Tarda unos segundos. La página se actualiza sola." %}</p>
+{% else %}
+    <h1>{% tr "The purchase was not completed" "La compra no se completó" %}</h1>
+    <p>{% tr "The payment time ran out. You can start again from the event page." "Se terminó el tiempo para pagar. Puedes empezar otra vez desde el evento." %}</p>
+{% endif %}
+    <p><a class="boton" href="{{ compra.event.get_absolute_url }}">{% tr "Back to the event" "Volver al evento" %}</a></p>
+</div></section>
+{% endblock %}

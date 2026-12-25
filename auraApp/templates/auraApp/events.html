@@ -1,0 +1,18 @@
+{% extends "auraApp/base.html" %}{% load aura %}
+{% block title %}{% tr "Events & DJ Sets near Punta Mita | Aura Beach Club" "Eventos y DJs en Punta Mita | Aura Beach Club" %}{% endblock %}
+{% block og_title %}{% tr "Events at Aura Beach Club" "Eventos en Aura Beach Club" %}{% endblock %}
+{% block description %}{% tr "Upcoming DJ sets, beach parties and special nights at Aura Beach Club on Playa Careyeros, near Punta Mita. See dates and save your spot." "Próximos DJs, fiestas y noches especiales en Aura Beach Club, en Playa Careyeros, cerca de Punta Mita. Mira las fechas y aparta tu lugar." %}{% endblock %}
+{% block og_description %}{% tr "Upcoming DJ sets and special nights by the ocean." "Próximos DJs y noches especiales frente al mar." %}{% endblock %}
+{% block precarga %}{% precarga s.events_hero.image %}{% endblock %}
+{% block body %}
+{% tr "Events" "Eventos" as respaldo %}{% include "auraApp/partials/_encabezado.html" with sec=s.events_hero %}
+<section class="bloque" aria-labelledby="proximos"><div class="caja">
+    <h2 id="proximos" class="centrado">{% tr "Upcoming" "Próximos" %}</h2>
+    {% if eventos %}<div class="eventos">{% for ev in eventos %}{% include "auraApp/partials/_evento_card.html" %}{% endfor %}</div>
+    {% else %}<p class="centrado">{% tr "The next date is on its way. Leave your email below and you will hear first." "La próxima fecha viene en camino. Deja tu correo aquí abajo y entérate primero." %}</p>{% endif %}
+</div></section>
+{% if pasados %}<section class="banda" aria-labelledby="pasados"><div class="caja">
+    <h2 id="pasados" class="centrado">{% tr "Past events" "Eventos pasados" %}</h2>
+    <div class="eventos">{% for ev in pasados %}{% include "auraApp/partials/_evento_card.html" %}{% endfor %}</div>
+</div></section>{% endif %}
+{% endblock %}

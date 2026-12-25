@@ -1,0 +1,33 @@
+{% extends "auraApp/base.html" %}{% load aura %}
+{% block title %}{% tr "Privacy notice" "Aviso de privacidad" %} | {{ sitio.nombre }}{% endblock %}
+{% block robots %}noindex, follow{% endblock %}
+{% block body_class %}sin-portada{% endblock %}
+{% block body %}
+{# ⚠️ Borrador: falta la razón social del responsable. Que lo revise el cliente o su abogado. #}
+<section class="bloque"><div class="caja caja-angosta texto">
+{% if es %}
+    <h1>Aviso de privacidad</h1>
+    <p>{{ sitio.nombre }}, con domicilio en {{ sitio.direccion }}, {{ sitio.colonia }}, {{ sitio.codigo_postal }} {{ sitio.estado }}, México, es responsable de los datos personales que nos das en este sitio.</p>
+    <h2>Qué datos pedimos y para qué</h2>
+    <p>Nombre, correo, teléfono y los datos de tu visita, para responder tu mensaje, confirmar tu reservación o enviarte tus boletos. Si te suscribes, usamos tu correo para avisarte de eventos; puedes darte de baja en cualquier momento con el link que viene en cada correo.</p>
+    <h2>Pagos</h2>
+    <p>Los pagos de boletos se hacen en Stripe. No recibimos ni guardamos los datos de tu tarjeta.</p>
+    <h2>Con quién los compartimos</h2>
+    <p>Solo con los proveedores que hacen funcionar el sitio (hospedaje, correo y pagos). No vendemos tus datos.</p>
+    <h2>Tus derechos</h2>
+    <p>Puedes pedir acceso, corrección o eliminación de tus datos, u oponerte a su uso, escribiendo a <a href="mailto:{{ sitio.email }}">{{ sitio.email }}</a>.</p>
+{% else %}
+    <h1>Privacy notice</h1>
+    <p>{{ sitio.nombre }}, located at {{ sitio.direccion }}, {{ sitio.colonia }}, {{ sitio.codigo_postal }} {{ sitio.estado }}, Mexico, is responsible for the personal data you give us on this site.</p>
+    <h2>What we ask for and why</h2>
+    <p>Name, email, phone and the details of your visit, to answer your message, confirm your reservation or send your tickets. If you subscribe, we use your email to tell you about events. You can unsubscribe at any time with the link in every email.</p>
+    <h2>Payments</h2>
+    <p>Ticket payments take place on Stripe. We never receive or store your card details.</p>
+    <h2>Who we share it with</h2>
+    <p>Only the providers that run this site (hosting, email and payments). We do not sell your data.</p>
+    <h2>Your rights</h2>
+    <p>You can ask to see, correct or delete your data, or object to its use, by writing to <a href="mailto:{{ sitio.email }}">{{ sitio.email }}</a>.</p>
+{% endif %}
+</div></section>
+{% endblock %}
+{% block newsletter %}{% endblock %}

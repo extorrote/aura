@@ -1,0 +1,31 @@
+{% load aura %}
+{# El único formulario de contacto del sitio. Los mensajes de éxito y error salen aquí mismo. #}
+{# contact_form llega de context_processors.py, así que se puede incluir en cualquier página #}
+{% with form=contact_form %}
+<div id="contact-form" class="formulario">
+    {% include "auraApp/partials/_mensajes.html" with etiqueta="contacto" %}
+    {% if form.errors %}<p class="aviso aviso-error" role="alert">{% if form.non_field_errors %}{{ form.non_field_errors.0 }}{% elif form.captcha.errors %}{% tr "We could not verify you are not a robot. Try again or call us." "No pudimos verificar que no eres un robot. Intenta de nuevo o llámanos." %}{% else %}{% tr "Check the marked fields." "Revisa los campos marcados." %}{% endif %}</p>{% endif %}
+    <form method="post" action="{% url 'contact' %}#contact-form" data-form="contact" novalidate>
+        {% csrf_token %}{% include "auraApp/partials/_trampa.html" %}
+        <input type="hidden" name="next" value="{{ request.path }}">
+        <fieldset class="motivos">
+            <legend>{% tr "What do you need?" "¿Qué necesitas?" %}</legend>
+            {% for valor, texto in form.motivos %}<label><input type="radio" name="motivo" value="{{ valor }}"{% if form.motivo.value == valor %} checked{% endif %}><span>{{ texto }}</span></label>{% endfor %}
+        </fieldset>
+        <div class="campos">
+            <div class="campo"><label for="c-nombre">{% tr "Name" "Nombre" %}</label><input id="c-nombre" name="nombre" type="text" maxlength="100" autocomplete="name" required value="{{ form.nombre.value|default_if_none:'' }}"{% if form.nombre.errors %} aria-invalid="true" aria-describedby="c-nombre-error"{% endif %}>{% include "auraApp/partials/_errores.html" with errores=form.nombre.errors id="c-nombre" %}</div>
+            <div class="campo"><label for="c-email">{% tr "Email" "Correo" %}</label><input id="c-email" name="email" type="email" maxlength="254" autocomplete="email" required value="{{ form.email.value|default_if_none:'' }}"{% if form.email.errors %} aria-invalid="true" aria-describedby="c-email-error"{% endif %}>{% include "auraApp/partials/_errores.html" with errores=form.email.errors id="c-email" %}</div>
+            <div class="campo"><label for="c-telefono">{% tr "Phone or WhatsApp (optional)" "Teléfono o WhatsApp (opcional)" %}</label><input id="c-telefono" name="telefono" type="tel" maxlength="30" autocomplete="tel" value="{{ form.telefono.value|default_if_none:'' }}">{% include "auraApp/partials/_errores.html" with errores=form.telefono.errors id="c-telefono" %}</div>
+            <div class="campo" data-reserva><label for="c-personas">{% tr "Guests" "Personas" %}</label>
+                <div class="contador"><button type="button" data-paso="-1" aria-label="{% tr 'One less guest' 'Una persona menos' %}">&minus;</button><input id="c-personas" name="personas" type="number" inputmode="numeric" min="1" max="500" value="{{ form.personas.value|default_if_none:'' }}"{% if form.personas.errors %} aria-invalid="true" aria-describedby="c-personas-error"{% endif %}><button type="button" data-paso="1" aria-label="{% tr 'One more guest' 'Una persona más' %}">+</button></div>
+                {% include "auraApp/partials/_errores.html" with errores=form.personas.errors id="c-personas" %}</div>
+            <div class="campo" data-reserva><label for="c-fecha">{% tr "Date" "Fecha" %}</label><input id="c-fecha" name="fecha" type="date" min="{% now 'Y-m-d' %}" value="{{ form.fecha.value|default_if_none:'' }}"{% if form.fecha.errors %} aria-invalid="true" aria-describedby="c-fecha-error"{% endif %}>{% include "auraApp/partials/_errores.html" with errores=form.fecha.errors id="c-fecha" %}</div>
+            <div class="campo" data-reserva><label for="c-hora">{% tr "Time" "Hora" %}</label><input id="c-hora" name="hora" type="time" step="900" value="{{ form.hora.value|default_if_none:'' }}">{% include "auraApp/partials/_errores.html" with errores=form.hora.errors id="c-hora" %}</div>
+            <div class="campo campo-ancho"><label for="c-mensaje">{% tr "Message" "Mensaje" %}</label><textarea id="c-mensaje" name="mensaje" rows="4" maxlength="3000"{% if form.mensaje.errors %} aria-invalid="true" aria-describedby="c-mensaje-error"{% endif %}>{{ form.mensaje.value|default_if_none:'' }}</textarea>{% include "auraApp/partials/_errores.html" with errores=form.mensaje.errors id="c-mensaje" %}</div>
+        </div>
+        <button type="submit" class="boton boton-lleno">{% tr "Send request" "Enviar solicitud" %}</button>
+        <p class="nota">{% tr "Your table is booked once we confirm it." "Tu mesa queda reservada cuando te la confirmemos." %} <a href="{% url 'privacy' %}">{% tr "Privacy notice" "Aviso de privacidad" %}</a></p>
+        {% include "auraApp/partials/_recaptcha.html" %}
+    </form>
+</div>
+{% endwith %}

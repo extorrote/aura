@@ -1,0 +1,5 @@
+{% extends "emails/_base_email.html" %}
+{% block contenido %}<p style="margin:0 0 16px;">{% if es %}{% if nombre %}Hola {{ nombre }}, {% endif %}te esperamos pronto en Aura:{% else %}{% if nombre %}Hi {{ nombre }}, {% endif %}we will see you soon at Aura:{% endif %}</p>
+{% include "emails/_datos_evento.html" %}{% if notas %}{{ notas|linebreaks }}{% endif %}
+<p>{% if es %}{{ sitio.como_llegar_es }}{% else %}{{ sitio.como_llegar }}{% endif %}</p>{% endblock %}
+{% block boton %}{% if es %}Detalles y reservación{% else %}Details and reservations{% endif %}{% endblock %}

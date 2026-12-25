@@ -1,0 +1,28 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /stripe/
+Disallow: /tickets/
+Disallow: /es/boletos/
+Disallow: /unsubscribe/
+Disallow: /es/cancelar-suscripcion/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /stripe/
+Disallow: /tickets/
+Disallow: /es/boletos/
+Disallow: /unsubscribe/
+Disallow: /es/cancelar-suscripcion/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin/
+Disallow: /stripe/
+Disallow: /tickets/
+Disallow: /es/boletos/
+Disallow: /unsubscribe/
+Disallow: /es/cancelar-suscripcion/
+
+Sitemap: {{ site_url }}/sitemap.xml

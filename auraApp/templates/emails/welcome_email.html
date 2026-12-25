@@ -1,0 +1,4 @@
+{% extends "emails/_base_email.html" %}
+{% block contenido %}<h1 style="margin:0 0 12px;font-family:Georgia,serif;font-size:26px;font-weight:normal;">{% if es %}Ya estás en la lista{% else %}You're on the list{% endif %}</h1>
+<p>{% if es %}{% if nombre %}Hola {{ nombre }}. {% endif %}Te escribiremos cuando publiquemos un evento y dos días antes para recordártelo. Nada más.{% else %}{% if nombre %}Hi {{ nombre }}. {% endif %}We will write when we publish an event, and two days before to remind you. That is all.{% endif %}</p>{% endblock %}
+{% block boton %}{% if es %}Ver próximos eventos{% else %}See upcoming events{% endif %}{% endblock %}

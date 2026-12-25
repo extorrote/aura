@@ -1,0 +1,27 @@
+{% load aura %}
+{# cabecera-ancha: logo horizontal (o nombre en texto). En celular va en su propia línea #}
+{% if sitio.logo %}{% widthratio sitio.logo.width sitio.logo.height 100 as proporcion %}{% endif %}
+<header class="cabecera{% if not sitio.logo or proporcion|add:'0' > 130 %} cabecera-ancha{% endif %}" id="cabecera">
+    <button type="button" class="hamburguesa" id="abrir-menu" aria-expanded="false" aria-controls="cajon">
+        <span aria-hidden="true"></span><span class="sr-only">{% tr "Open menu" "Abrir menú" %}</span>
+    </button>
+    <a class="marca" href="{% url 'home' %}">
+        {% if sitio.logo %}<img src="{{ sitio.logo.url }}" alt="{{ sitio.nombre }}" width="{{ sitio.logo.width }}" height="{{ sitio.logo.height }}">
+        {% else %}<span class="marca-nombre">Aura</span><span class="marca-sub">Beach Club</span>{% endif %}
+    </a>
+    <div class="cabecera-derecha">
+        {% if sitio.whatsapp_link %}<a class="icono-link" href="{{ sitio.whatsapp_link }}" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg><span class="sr-only">WhatsApp</span></a>{% endif %}
+        <a class="boton boton-claro" href="{% if sitio.url_reservas %}{{ sitio.url_reservas }}{% else %}{% url 'contact' %}#contact-form{% endif %}"{% if sitio.url_reservas %} target="_blank" rel="noopener"{% endif %}>{% tr "Reserve" "Reservar" %}</a>
+    </div>
+</header>
+
+<dialog class="cajon" id="cajon" aria-label="{% tr 'Site menu' 'Menú del sitio' %}">
+    <button type="button" class="cerrar" id="cerrar-menu"><span aria-hidden="true">&times;</span><span class="sr-only">{% tr "Close menu" "Cerrar menú" %}</span></button>
+    <nav aria-label="{% tr 'Main' 'Principal' %}">
+        <ul>
+            {% include "auraApp/partials/_links.html" %}
+        </ul>
+    </nav>
+    {% if tiene_otro_idioma %}<p class="idioma">{% if es %}<a href="{{ url_en }}" lang="en" hreflang="en">English</a>{% else %}<a href="{{ url_es }}" lang="es" hreflang="es">Español</a>{% endif %}</p>{% endif %}
+    {% include "auraApp/partials/_redes.html" %}
+</dialog>

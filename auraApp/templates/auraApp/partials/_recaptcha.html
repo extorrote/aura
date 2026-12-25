@@ -1,0 +1,2 @@
+{% load aura %}{% if recaptcha_site_key %}
+<p class="aviso-recaptcha">{% tr "This site is protected by reCAPTCHA and the Google" "Este sitio está protegido por reCAPTCHA y se aplican la" %} <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">{% tr "Privacy Policy" "Política de Privacidad" %}</a> {% tr "and" "y los" %} <a href="https://policies.google.com/terms" target="_blank" rel="noopener">{% tr "Terms of Service" "Términos del Servicio" %}</a>{% tr " apply." " de Google." %}</p>{% endif %}

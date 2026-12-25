@@ -1,0 +1,14 @@
+{% load aura %}
+<article class="evento-card">
+    <a class="evento-foto" href="{{ ev.get_absolute_url }}"{% if ev|campo:"title" %} tabindex="-1" aria-hidden="true"{% endif %}>
+        {% if ev.image %}{% tr "Event flyer" "Flyer del evento" as alt_flyer %}{% foto ev.image "" sizes="(max-width: 640px) 90vw, (max-width: 1000px) 45vw, 280px" alt=alt_flyer anchos="360,560,840" %}
+        {% else %}<svg class="concha" aria-hidden="true"><use href="#i-concha"/></svg>{% endif %}
+    </a>
+    {% if ev|campo:"title" or ev.date %}
+    <div class="evento-datos">
+        {% if ev|campo:"title" %}<h3><a href="{{ ev.get_absolute_url }}">{{ ev|campo:"title" }}</a></h3>{% endif %}
+        {% if ev.lineup %}<p>{{ ev.lineup }}</p>{% endif %}
+        {% if ev.date %}<p class="evento-fecha"><time datetime="{{ ev.date|date:'Y-m-d' }}">{{ ev.date|fecha_corta }}</time>{% if ev.time %}, {{ ev.time }}{% endif %}</p>{% endif %}
+        {% if not ev.es_pasado %}<a class="boton" href="{{ ev.get_absolute_url }}">{% if ev.venta_abierta or ev.ticket_link %}{% tr "Get tickets" "Boletos" %}{% else %}{% tr "Details" "Ver más" %}{% endif %}<span class="sr-only">: {{ ev|campo:"title" }}</span></a>{% endif %}
+    </div>{% endif %}
+</article>

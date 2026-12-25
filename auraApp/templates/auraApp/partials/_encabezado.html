@@ -1,0 +1,9 @@
+{% load aura %}
+{% comment %} Encabezado de páginas internas. Uso: include con sec=s.about_hero {% endcomment %}
+<section class="encabezado">
+    {% foto sec.image "" sizes="100vw" alt="" anchos="640,1024,1600,2200" prioridad=True %}
+    <div class="encabezado-texto">
+        <h1>{{ sec|campo:"title"|default:respaldo }}</h1>
+        {% if sec|campo:"body" %}<div>{{ sec|campo:"body"|linebreaks }}</div>{% endif %}
+    </div>
+</section>

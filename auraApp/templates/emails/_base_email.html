@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="{% if es %}es{% else %}en{% endif %}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>{{ asunto }}</title></head>
+<body style="margin:0;padding:0;background:#efe6d9;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#efe6d9;"><tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;">
+<tr><td align="center" style="padding:26px 24px;background:#4e2f1b;color:#ffffff;font-family:Georgia,serif;font-size:28px;letter-spacing:6px;">AURA<br><span style="font-size:11px;letter-spacing:4px;">BEACH CLUB</span></td></tr>
+{% if imagen %}<tr><td><a href="{{ url_evento }}"><img src="{{ imagen }}" width="600" alt="{{ titulo }}" style="display:block;width:100%;height:auto;border:0;"></a></td></tr>{% endif %}
+<tr><td style="padding:32px 32px 12px;font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;color:#4e2f1b;">{% block contenido %}{% endblock %}</td></tr>
+<tr><td align="center" style="padding:8px 32px 36px;"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="background:#4e2f1b;border-radius:6px;"><a href="{{ url_evento }}" style="display:inline-block;padding:14px 28px;font-family:Helvetica,Arial,sans-serif;font-size:15px;font-weight:bold;color:#ffffff;text-decoration:none;">{% block boton %}{% endblock %}</a></td></tr></table></td></tr>
+<tr><td align="center" style="padding:22px 32px;background:#dcc08e;font-family:Helvetica,Arial,sans-serif;font-size:13px;line-height:1.6;color:#4e2f1b;">{{ sitio.direccion }}, {{ sitio.colonia }}, {{ sitio.codigo_postal }} {{ sitio.estado }}<br>{{ sitio.telefono }}<br>&copy; {{ year }} {{ sitio.nombre }}
+{% if url_baja %}<br><a href="{{ url_baja }}" style="color:#4e2f1b;">{% if es %}Cancelar suscripción{% else %}Unsubscribe{% endif %}</a>{% endif %}</td></tr>
+</table></td></tr></table></body></html>

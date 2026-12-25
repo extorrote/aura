@@ -1,0 +1,54 @@
+{% extends "auraApp/base.html" %}{% load aura %}
+{% block title %}{{ titulo|truncatechars:42 }} | {{ sitio.nombre }}{% endblock %}
+{% block og_title %}{{ titulo }}{% endblock %}
+{% block description %}{% firstof evento|campo:"description"|truncatechars:155 titulo %}{% endblock %}
+{% block og_description %}{% firstof evento|campo:"description"|truncatechars:155 titulo %}{% endblock %}
+{% block robots %}{% if evento.indexable %}index, follow, max-image-preview:large{% else %}noindex, follow{% endif %}{% endblock %}
+{% block og_image %}{% if evento.image %}<meta property="og:image" content="{{ site_url }}{{ evento.image.url }}">{% else %}{{ block.super }}{% endif %}{% endblock %}
+{% block body_class %}sin-portada{% endblock %}
+{% block body %}
+<article class="bloque"><div class="caja evento-detalle{% if not evento.image %} sin-foto{% endif %}">
+    {% if evento.image %}<div class="evento-flyer">{% tr "Event flyer" "Flyer del evento" as alt_flyer %}{% foto evento.image "" sizes="(max-width: 800px) 92vw, 560px" alt=alt_flyer anchos="480,800,1120" prioridad=True %}</div>{% endif %}
+    <div>
+        <h1>{{ titulo }}</h1>
+        {% if evento.lineup and evento.lineup not in titulo %}<p class="lineup">{{ evento.lineup }}</p>{% endif %}
+        <dl class="ficha">
+            {% if evento.date %}<div><dt>{% tr "Date" "Fecha" %}</dt><dd><time datetime="{{ evento.date|date:'Y-m-d' }}">{{ evento.date|fecha_larga }}</time></dd></div>{% endif %}
+            {% if evento.time %}<div><dt>{% tr "Time" "Hora" %}</dt><dd>{{ evento.time }}</dd></div>{% endif %}
+            {% if evento.duration %}<div><dt>{% tr "Duration" "Duración" %}</dt><dd>{{ evento.duration }}</dd></div>{% endif %}
+            <div><dt>{% tr "Place" "Lugar" %}</dt><dd>{{ evento.address|default:sitio.nombre }}</dd></div>
+            {% if evento.precio_puerta %}<div><dt>{% tr "At the door" "En puerta" %}</dt><dd>{{ evento.precio_puerta|pesos }} MXN</dd></div>{% endif %}
+        </dl>
+        {% if evento|campo:"description" %}<div class="texto">{{ evento|campo:"description"|linebreaks }}</div>{% endif %}
+        {% if evento|campo:"special_notes" %}<div class="texto notas">{{ evento|campo:"special_notes"|linebreaks }}</div>{% endif %}
+
+        <div id="tickets">
+        {% if evento.es_pasado %}<p class="aviso">{% tr "This event has already taken place." "Este evento ya pasó." %} <a href="{% url 'events' %}">{% tr "See upcoming events" "Ver próximos eventos" %}</a></p>
+        {% elif evento.venta_abierta %}
+            {% if disponibles == 0 %}<p class="aviso">{% tr "Online tickets are sold out." "Se agotaron los boletos en línea." %}</p>
+            {% else %}
+            <h2>{% tr "Buy tickets" "Comprar boletos" %}</h2>
+            <p>{{ evento.precio_preventa|pesos }} MXN {% tr "each, online" "cada uno, en línea" %}{% if disponibles is not None and disponibles <= 20 %}. {% tr "Tickets left:" "Quedan:" %} {{ disponibles }}{% endif %}</p>
+            {% if form.errors %}<p class="aviso aviso-error" role="alert">{% if form.non_field_errors %}{{ form.non_field_errors.0 }}{% else %}{% tr "Check the marked fields." "Revisa los campos marcados." %}{% endif %}</p>{% endif %}
+            <form method="post" action="{% url 'buy_tickets' evento.slug %}#tickets" class="formulario" data-precio="{{ evento.precio_preventa|stringformat:'.2f' }}">
+                {% csrf_token %}{% include "auraApp/partials/_trampa.html" %}
+                <div class="campos">
+                    <div class="campo"><label for="t-nombre">{% tr "Name" "Nombre" %}</label><input id="t-nombre" name="nombre" type="text" maxlength="100" autocomplete="name" required value="{{ form.nombre.value|default_if_none:'' }}">{% include "auraApp/partials/_errores.html" with errores=form.nombre.errors id="t-nombre" %}</div>
+                    <div class="campo"><label for="t-email">{% tr "Email" "Correo" %}</label><input id="t-email" name="email" type="email" maxlength="254" autocomplete="email" required value="{{ form.email.value|default_if_none:'' }}">{% include "auraApp/partials/_errores.html" with errores=form.email.errors id="t-email" %}</div>
+                    <div class="campo"><label for="t-telefono">{% tr "Phone (optional)" "Teléfono (opcional)" %}</label><input id="t-telefono" name="telefono" type="tel" maxlength="30" autocomplete="tel" value="{{ form.telefono.value|default_if_none:'' }}"></div>
+                    <div class="campo"><label for="t-cantidad">{% tr "Tickets" "Boletos" %}</label>
+                        <div class="contador"><button type="button" data-paso="-1" aria-label="{% tr 'One less ticket' 'Un boleto menos' %}">&minus;</button><input id="t-cantidad" name="cantidad" type="number" inputmode="numeric" min="1" max="{% if disponibles is not None and disponibles < 20 %}{{ disponibles }}{% else %}20{% endif %}" required value="{{ form.cantidad.value|default_if_none:'1' }}"><button type="button" data-paso="1" aria-label="{% tr 'One more ticket' 'Un boleto más' %}">+</button></div>
+                        {% include "auraApp/partials/_errores.html" with errores=form.cantidad.errors id="t-cantidad" %}</div>
+                </div>
+                <p class="total" aria-live="polite">Total: <strong data-total>{{ evento.precio_preventa|pesos }}</strong> MXN</p>
+                <button type="submit" class="boton boton-lleno">{% tr "Continue to payment" "Continuar al pago" %}</button>
+                <p class="nota">{% tr "You pay on Stripe. We never see your card." "Pagas en Stripe. Nosotros nunca vemos tu tarjeta." %}</p>
+            </form>{% endif %}
+        {% elif evento.ticket_link %}<p><a class="boton boton-lleno" href="{{ evento.ticket_link }}" target="_blank" rel="noopener">{% tr "Get tickets" "Comprar boletos" %}</a></p>
+        {% else %}<p><a class="boton boton-lleno" href="{% if sitio.url_reservas %}{{ sitio.url_reservas }}{% else %}{% url 'contact' %}#contact-form{% endif %}">{% tr "Reserve for this event" "Reservar para este evento" %}</a></p>{% endif %}
+        </div>
+    </div>
+</div></article>
+{% if otros %}<section class="banda" aria-labelledby="otros"><div class="caja"><h2 id="otros" class="centrado">{% tr "More events" "Más eventos" %}</h2>
+<div class="eventos">{% for ev in otros %}{% include "auraApp/partials/_evento_card.html" %}{% endfor %}</div></div></section>{% endif %}
+{% endblock %}

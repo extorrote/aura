@@ -1,0 +1,29 @@
+{% extends "auraApp/base.html" %}{% load aura %}
+{% block title %}{% tr "Menu | Seafood, Sushi & Cocktails | Aura Beach Club" "Menú | Mariscos, sushi y cócteles | Aura Beach Club" %}{% endblock %}
+{% block og_title %}{% tr "Aura Beach Club menu" "Menú de Aura Beach Club" %}{% endblock %}
+{% block description %}{% tr "See the full Aura Beach Club menu with prices: aguachiles, ceviche, zarandeado fish, tacos, sushi and signature cocktails near Punta Mita." "Menú completo de Aura Beach Club con precios: aguachiles, ceviches, pescado zarandeado, tacos, sushi y coctelería de autor cerca de Punta Mita." %}{% endblock %}
+{% block og_description %}{% tr "Aguachiles, zarandeado fish, sushi and signature cocktails." "Aguachiles, pescado zarandeado, sushi y coctelería de autor." %}{% endblock %}
+{% block precarga %}{% precarga s.menu_hero.image %}{% endblock %}
+{% block body %}
+{% tr "Menu" "Menú" as respaldo %}{% include "auraApp/partials/_encabezado.html" with sec=s.menu_hero %}
+{% if pdfs %}<div class="caja pdfs">{% for p in pdfs %}<a class="boton" href="{{ p.url }}" target="_blank" rel="noopener" hreflang="{{ p.idioma }}">{{ p.nombre }} (PDF)</a>{% endfor %}</div>{% endif %}
+{% if grupos %}
+<nav class="menu-nav" aria-label="{% tr 'Menu sections' 'Secciones del menú' %}"><ul>{% for g in grupos %}{% for c in g.categorias %}<li><a href="#c{{ c.pk }}">{{ c|campo:"name" }}</a></li>{% endfor %}{% endfor %}</ul></nav>
+{% for g in grupos %}
+<section class="{% cycle 'bloque' 'banda' %} carta" aria-labelledby="g-{{ g.tipo }}"><div class="caja">
+    <h2 id="g-{{ g.tipo }}" class="centrado">{{ g.nombre }}</h2>
+    <div class="carta-columnas">
+    {% for c in g.categorias %}<section class="categoria" id="c{{ c.pk }}" aria-labelledby="t{{ c.pk }}">
+        <h3 id="t{{ c.pk }}">{{ c|campo:"name" }}</h3>
+        <ul>{% for p in c.lista %}<li>
+            {% if p.image %}{% foto p.image "1:1" sizes="96px" alt="" anchos="96,192" %}{% endif %}
+            <div><p class="platillo"><span>{{ p|campo:"name" }}</span><span class="precio">{{ p.precio|pesos }}</span></p>
+            {% if p|campo:"description" %}<p class="desc">{{ p|campo:"description" }}</p>{% endif %}</div></li>{% endfor %}</ul>
+    </section>{% endfor %}
+    </div>
+</div></section>
+{% endfor %}
+<div class="caja caja-media centrado carta-nota"><p>{% tr "Eating raw or undercooked seafood and meat may increase the risk of foodborne illness. Tell your server about any allergy." "El consumo de mariscos y carnes crudos o poco cocidos puede aumentar el riesgo de enfermedades. Avisa a tu mesero si tienes alguna alergia." %}</p>
+<p>{% tr "Drink responsibly. Alcohol abuse is harmful to your health." "El abuso en el consumo de este producto es nocivo para la salud." %}</p></div>
+{% endif %}
+{% endblock %}

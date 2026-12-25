@@ -1,0 +1,12 @@
+{% extends "auraApp/base.html" %}{% load aura %}
+{% block title %}{% tr "Photo Gallery | Aura Beach Club, Punta Mita" "Galería de fotos | Aura Beach Club, Punta Mita" %}{% endblock %}
+{% block og_title %}{% tr "Aura Beach Club gallery" "Galería de Aura Beach Club" %}{% endblock %}
+{% block description %}{% tr "Photos of Aura Beach Club: the beach at Careyeros, our seafood and cocktails, live DJ sets and sunset over the Pacific near Punta Mita." "Fotos de Aura Beach Club: la playa en Careyeros, nuestros mariscos y cócteles, los DJs en vivo y el atardecer del Pacífico en Punta Mita." %}{% endblock %}
+{% block og_description %}{% tr "The beach, the food and the music at Aura." "La playa, la comida y la música en Aura." %}{% endblock %}
+{% block precarga %}{% precarga s.gallery_hero.image %}{% endblock %}
+{% block body %}
+{% tr "Gallery" "Galería" as respaldo %}{% include "auraApp/partials/_encabezado.html" with sec=s.gallery_hero %}
+<section class="bloque" aria-label="{% tr 'Photos' 'Fotos' %}"><div class="caja">
+{% if galeria %}{% include "auraApp/partials/_galeria.html" %}{% else %}<p class="centrado">{% tr "Photos are on their way. For now, find us on Instagram." "Las fotos vienen en camino. Por ahora, búscanos en Instagram." %}</p>{% endif %}
+</div></section>
+{% endblock %}

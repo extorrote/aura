@@ -1,0 +1,5 @@
+{% load aura %}
+<dl class="horario">
+    {% for h in horarios %}<div><dt>{{ h|dia }}</dt><dd>{% if h.cerrado %}{% tr "Closed" "Cerrado" %}{% else %}{{ h.abre|hora }} – {{ h.cierra|hora }}{% endif %}</dd></div>{% endfor %}
+</dl>
+{% if sitio|campo:"nota_horario" %}<p>{{ sitio|campo:"nota_horario" }}</p>{% endif %}

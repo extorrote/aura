@@ -1,0 +1,26 @@
+{% extends "auraApp/base.html" %}{% load aura %}
+{% block title %}{% tr "Reservations & Contact | Aura Beach Club, Punta Mita" "Reservaciones y contacto | Aura Beach Club, Punta Mita" %}{% endblock %}
+{% block og_title %}{% tr "Reserve at Aura Beach Club" "Reserva en Aura Beach Club" %}{% endblock %}
+{% block description %}{% tr "Book a table at Aura Beach Club on Playa Careyeros, near Punta Mita. Send a request, call +52 322 369 3075 or get directions and hours." "Reserva tu mesa en Aura Beach Club, en Playa Careyeros, cerca de Punta Mita. Escríbenos, llama al +52 322 369 3075 o mira cómo llegar." %}{% endblock %}
+{% block og_description %}{% tr "Book a table, plan a celebration or get directions." "Reserva una mesa, planea una celebración o mira cómo llegar." %}{% endblock %}
+{% block precarga %}{% precarga s.contact_hero.image %}{% endblock %}
+{% block body %}
+{% tr "Contact" "Contacto" as respaldo %}{% include "auraApp/partials/_encabezado.html" with sec=s.contact_hero %}
+<section class="bloque" aria-labelledby="reservar"><div class="caja contacto">
+    <div>
+        <h2 id="reservar">{% tr "Send a request" "Envía tu solicitud" %}</h2>
+        {% include "auraApp/partials/_contact_form.html" %}
+    </div>
+    <div class="contacto-datos">
+        <h2>{% tr "Talk to us" "Habla con nosotros" %}</h2>
+        <dl class="ficha">
+            <div><dt>{% tr "Phone" "Teléfono" %}</dt><dd><a href="tel:{{ sitio.telefono_link }}">{{ sitio.telefono }}</a></dd></div>
+            {% if sitio.whatsapp_link %}<div><dt>WhatsApp</dt><dd><a href="{{ sitio.whatsapp_link }}" target="_blank" rel="noopener">{{ sitio.whatsapp }}</a></dd></div>{% endif %}
+            <div><dt>{% tr "Reservations" "Reservaciones" %}</dt><dd><a href="mailto:{{ sitio.email_reservas }}">{{ sitio.email_reservas }}</a></dd></div>
+            <div><dt>{% tr "General" "General" %}</dt><dd><a href="mailto:{{ sitio.email }}">{{ sitio.email }}</a></dd></div>
+        </dl>
+    </div>
+</div></section>
+{% include "auraApp/partials/_faq.html" %}
+{% include "auraApp/partials/_visita.html" with sec=s.home_visit %}
+{% endblock %}

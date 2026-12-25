@@ -1,0 +1,3 @@
+{# Campo trampa para bots. Escrito a mano, con tabindex -1 #}
+<div class="trampa" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+{% if recaptcha_site_key %}<input type="hidden" name="captcha" value="">{% endif %}

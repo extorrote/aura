@@ -1,0 +1,7 @@
+{% load aura %}{% if faqs %}
+<section class="banda" aria-labelledby="faq-titulo">
+    <div class="caja caja-angosta">
+        <h2 id="faq-titulo" class="centrado">{% tr "Before you come" "Antes de venir" %}</h2>
+        {% for f in faqs %}<details class="faq"><summary><h3>{{ f|campo:"question" }}</h3></summary><div class="texto">{{ f|campo:"answer"|linebreaks }}</div></details>{% endfor %}
+    </div>
+</section>{% endif %}

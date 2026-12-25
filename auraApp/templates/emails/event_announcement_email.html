@@ -1,0 +1,4 @@
+{% extends "emails/_base_email.html" %}
+{% block contenido %}{% if nombre %}<p style="margin:0 0 16px;">{% if es %}Hola {{ nombre }},{% else %}Hi {{ nombre }},{% endif %}</p>{% endif %}
+{% include "emails/_datos_evento.html" %}{% if descripcion %}{{ descripcion|linebreaks }}{% endif %}{% if notas %}{{ notas|linebreaks }}{% endif %}{% endblock %}
+{% block boton %}{% if es %}Ver el evento{% else %}See the event{% endif %}{% endblock %}

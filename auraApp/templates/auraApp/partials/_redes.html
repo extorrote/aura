@@ -1,0 +1,5 @@
+{% load aura %}
+<ul class="redes">
+    {% for r in sitio.redes %}<li><a href="{{ r.url }}" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-{{ r.icono }}"/></svg><span class="sr-only">{{ r.nombre }}</span></a></li>{% endfor %}
+    {% if sitio.whatsapp_link %}<li><a href="{{ sitio.whatsapp_link }}" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg><span class="sr-only">WhatsApp</span></a></li>{% endif %}
+</ul>

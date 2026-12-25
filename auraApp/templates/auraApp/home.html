@@ -1,0 +1,108 @@
+{% extends "auraApp/base.html" %}{% load aura %}
+{% block title %}{{ sitio|campo:"seo_title"|default:sitio.nombre }}{% endblock %}
+{% block og_title %}{{ sitio|campo:"seo_title"|default:sitio.nombre }}{% endblock %}
+{% block precarga %}{% precarga sitio.hero_poster %}{% endblock %}
+{% block body %}
+<section class="portada" aria-label="{% tr 'Video of the beach' 'Video de la playa' %}">
+    {% foto sitio.hero_poster "" sizes="100vw" alt="" anchos="640,1024,1600,2200" prioridad=True %}
+    {% if sitio.hero_video_src %}<video data-video data-src="{{ sitio.hero_video_src }}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <button type="button" class="pausa" data-pausa hidden aria-pressed="false"><span aria-hidden="true"></span><span class="sr-only">{% tr "Pause video" "Pausar video" %}</span></button>{% endif %}
+</section>
+
+{% with sec=s.home_intro %}
+<section class="bloque">
+    <div class="caja caja-media centrado">
+        <h1>{{ sec|campo:"title"|default:sitio.nombre }}</h1>
+        <div class="texto">{{ sec|campo:"body"|linebreaks }}</div>
+        <svg class="concha" aria-hidden="true"><use href="#i-concha"/></svg>
+        {% if sec|campo:"button" %}<p><a class="boton" href="{% if sec.button_url %}{{ sec.button_url }}{% else %}{% url 'events' %}{% endif %}">{{ sec|campo:"button" }}</a></p>{% endif %}
+    </div>
+    {% if sec.imagenes.all %}<ul class="caja trio">{% for i in sec.imagenes.all %}<li>{% foto i.image "5:7" sizes="(max-width: 700px) 78vw, 375px" alt=i|campo:"image_alt" anchos="375,560,800" %}</li>{% endfor %}</ul>{% endif %}
+</section>
+{% endwith %}
+
+{% if galeria %}<section class="bloque sin-arriba" aria-labelledby="galeria-titulo"><div class="caja">
+    <h2 id="galeria-titulo" class="sr-only">{% tr "Gallery" "Galería" %}</h2>
+    {% include "auraApp/partials/_galeria.html" %}
+</div></section>{% endif %}
+
+{% if eventos and s.home_events %}
+{% with ev=eventos.0 %}
+<section class="banda" aria-labelledby="siguiente-titulo"><div class="caja siguiente">
+    {% if ev.image %}<a class="evento-foto" href="{{ ev.get_absolute_url }}">{% tr "Event flyer" "Flyer del evento" as alt_flyer %}{% foto ev.image "" sizes="(max-width: 800px) 90vw, 550px" alt=alt_flyer anchos="480,800,1100" %}</a>{% endif %}
+    <div>
+        <h2 id="siguiente-titulo">{% tr "Next at Aura" "Lo que sigue en Aura" %}</h2>
+        {% if ev|campo:"title" %}<h3>{{ ev|campo:"title" }}</h3>{% endif %}
+        {% if ev.lineup and ev.lineup not in ev.title|default:"" %}<p>{{ ev.lineup }}</p>{% endif %}
+        {% if ev.date %}<p class="evento-fecha"><time datetime="{{ ev.date|date:'Y-m-d' }}">{{ ev.date|fecha_larga }}</time>{% if ev.time %}, {{ ev.time }}{% endif %}</p>{% endif %}
+        {% if ev|campo:"description" %}<div class="texto">{{ ev|campo:"description"|truncatewords:45|linebreaks }}</div>{% endif %}
+        <p><a class="boton" href="{{ ev.get_absolute_url }}">{% if ev.venta_abierta or ev.ticket_link %}{% tr "Get tickets" "Comprar boletos" %}{% else %}{% tr "Event details" "Ver evento" %}{% endif %}</a></p>
+    </div>
+</div></section>
+{% endwith %}
+{% if eventos|length > 1 %}
+<section class="bloque" aria-labelledby="eventos-titulo"><div class="caja">
+    <div class="caja-media centrado">
+        <svg class="concha" aria-hidden="true"><use href="#i-concha"/></svg>
+        <h2 id="eventos-titulo">{{ s.home_events|campo:"title" }}</h2>
+        <div class="texto">{{ s.home_events|campo:"body"|linebreaks }}</div>
+    </div>
+    <div class="eventos">{% for ev in eventos|slice:"1:" %}{% include "auraApp/partials/_evento_card.html" %}{% endfor %}</div>
+    <p class="centrado"><a class="boton" href="{% url 'events' %}">{{ s.home_events|campo:"button"|default:"Events" }}</a></p>
+</div></section>
+{% endif %}{% endif %}
+
+{% if s.home_spaces and espacios %}{% with sec=s.home_spaces %}
+<section class="bloque" aria-labelledby="espacios-titulo"><div class="caja espacios">
+    <div>
+        <h2 id="espacios-titulo">{{ sec|campo:"title" }}</h2>
+        <div class="texto">{{ sec|campo:"body"|linebreaks }}</div>
+        {% if sec|campo:"button" %}<p><a class="boton" href="{% if sec.button_url %}{{ sec.button_url }}{% else %}{% url 'contact' %}{% endif %}">{{ sec|campo:"button" }}</a></p>{% endif %}
+    </div>
+    <ul>{% for e in espacios %}<li>{% foto e.image "3:7" sizes="(max-width: 1000px) 45vw, 220px" alt=e|campo:"description" anchos="220,440,660" %}<h3>{{ e|campo:"name" }}</h3></li>{% endfor %}</ul>
+</div></section>
+{% endwith %}{% endif %}
+
+{% if s.home_wide.image %}<div class="ancha">{% foto s.home_wide.image "" sizes="100vw" alt=s.home_wide|campo:"image_alt" anchos="640,1200,1900" %}</div>{% endif %}
+
+{% if s.home_dining %}{% with sec=s.home_dining %}
+<section class="banda" aria-labelledby="comida-titulo">
+    <div class="caja mitad">
+        <div>
+            <h2 id="comida-titulo">{{ sec|campo:"title" }}</h2>
+            <div class="texto">{{ sec|campo:"body"|linebreaks }}</div>
+            <p><a class="boton" href="{% if sec.button_url %}{{ sec.button_url }}{% else %}{% url 'menu' %}{% endif %}">{{ sec|campo:"button"|default:"Menu" }}</a></p>
+        </div>
+        {% foto sec.image "6:5" sizes="(max-width: 800px) 92vw, 640px" alt=sec|campo:"image_alt" anchos="480,800,1280" %}
+    </div>
+    {% if destacados %}<ul class="caja destacados">{% for p in destacados %}<li><h3>{{ p|campo:"name" }}</h3><span>{{ p.precio|pesos }}</span><p>{{ p|campo:"description" }}</p></li>{% endfor %}</ul>{% endif %}
+    {% if s.home_banner %}{% with b=s.home_banner %}
+    <div class="caja banner">
+        {% foto b.image "" sizes="(max-width: 1000px) 92vw, 940px" alt="" anchos="640,1000,1880" %}
+        <div>
+            <h2>{{ b|campo:"title" }}</h2>
+            {{ b|campo:"body"|linebreaks }}
+            {% if b|campo:"button" %}<a class="boton boton-claro" href="{% if b.button_url %}{{ b.button_url }}{% else %}{% url 'contact' %}?about=group#contact-form{% endif %}">{{ b|campo:"button" }}</a>{% endif %}
+        </div>
+    </div>{% endwith %}{% endif %}
+</section>
+{% endwith %}{% endif %}
+
+{% if s.home_music %}{% with sec=s.home_music %}
+<section class="bloque" aria-labelledby="musica-titulo"><div class="caja">
+    <h2 id="musica-titulo">{{ sec|campo:"title" }}</h2>
+    <div class="texto texto-ancho">{{ sec|campo:"body"|linebreaks }}</div>
+    {% if sec|campo:"button" %}<p><a class="boton" href="{% if sec.button_url %}{{ sec.button_url }}{% else %}{% url 'events' %}{% endif %}">{{ sec|campo:"button" }}</a></p>{% endif %}
+</div></section>
+{% endwith %}{% endif %}
+{% if sitio.video_2_src %}
+<div class="portada portada-2">
+    {% foto sitio.video_2_poster "16:9" sizes="100vw" alt="" anchos="640,1024,1600" %}
+    <video data-video data-src="{{ sitio.video_2_src }}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <button type="button" class="pausa" data-pausa hidden aria-pressed="false"><span aria-hidden="true"></span><span class="sr-only">{% tr "Pause video" "Pausar video" %}</span></button>
+</div>{% endif %}
+
+{% include "auraApp/partials/_faq.html" %}
+{% endblock %}
+{% block newsletter %}{% include "auraApp/partials/_newsletter.html" %}
+{% if s.home_visit %}{% include "auraApp/partials/_visita.html" with sec=s.home_visit %}{% endif %}{% endblock %}

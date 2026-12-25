@@ -1,0 +1,8 @@
+{% load aura %}{% with v=request.resolver_match.url_name %}
+<li><a href="{% url 'home' %}"{% if v == 'home' %} aria-current="page"{% endif %}>{% tr "Home" "Inicio" %}</a></li>
+<li><a href="{% url 'about' %}"{% if v == 'about' %} aria-current="page"{% endif %}>{% tr "About us" "Nosotros" %}</a></li>
+<li><a href="{% url 'menu' %}"{% if v == 'menu' %} aria-current="page"{% endif %}>{% tr "Menu" "Menú" %}</a></li>
+<li><a href="{% url 'events' %}"{% if v == 'events' or v == 'event_detail' %} aria-current="page"{% endif %}>{% tr "Events" "Eventos" %}</a></li>
+<li><a href="{% url 'gallery' %}"{% if v == 'gallery' %} aria-current="page"{% endif %}>{% tr "Gallery" "Galería" %}</a></li>
+<li><a href="{% url 'contact' %}"{% if v == 'contact' %} aria-current="page"{% endif %}>{% tr "Contact" "Contacto" %}</a></li>
+{% endwith %}

@@ -1,0 +1,16 @@
+{% load aura %}{% if s.newsletter %}
+<section class="newsletter" id="newsletter" aria-labelledby="newsletter-titulo">
+    <div class="caja caja-angosta">
+        <h2 id="newsletter-titulo">{{ s.newsletter|campo:"title" }}</h2>
+        <div class="texto">{{ s.newsletter|campo:"body"|linebreaks }}</div>
+        {% include "auraApp/partials/_mensajes.html" with etiqueta="newsletter" %}
+        <form method="post" action="{% url 'subscribe' %}" class="form-linea" data-form="subscribe">
+            {% csrf_token %}{% include "auraApp/partials/_trampa.html" %}
+            <input type="hidden" name="next" value="{% if es_post %}{% url 'home' %}{% else %}{{ request.path }}{% endif %}">
+            <div class="campo"><label for="nl-nombre">{% tr "Name" "Nombre" %}</label><input id="nl-nombre" name="nombre" type="text" maxlength="100" autocomplete="given-name"></div>
+            <div class="campo"><label for="nl-email">{% tr "Email" "Correo" %}</label><input id="nl-email" name="email" type="email" maxlength="254" autocomplete="email" required></div>
+            <button type="submit" class="boton">{{ s.newsletter|campo:"button"|default:"Subscribe" }}</button>
+        </form>
+        {% include "auraApp/partials/_recaptcha.html" %}
+    </div>
+</section>{% endif %}

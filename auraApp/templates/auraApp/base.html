@@ -1,0 +1,52 @@
+{% load static aura %}<!DOCTYPE html>
+<html lang="{% if es %}es-MX{% else %}en{% endif %}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ sitio.nombre }}{% endblock %}</title>
+<meta name="description" content="{% block description %}{{ sitio|campo:'seo_description' }}{% endblock %}">
+{# Toda respuesta a un POST lleva noindex #}
+<meta name="robots" content="{% if es_post %}noindex, nofollow{% else %}{% block robots %}index, follow, max-image-preview:large{% endblock %}{% endif %}">
+<link rel="canonical" href="{{ canonical }}">
+{% block hreflang %}{% if tiene_otro_idioma %}
+<link rel="alternate" hreflang="en" href="{{ site_url }}{{ url_en }}">
+<link rel="alternate" hreflang="es" href="{{ site_url }}{{ url_es }}">
+<link rel="alternate" hreflang="x-default" href="{{ site_url }}{{ url_en }}">
+{% endif %}{% endblock %}
+<meta property="og:type" content="{% block og_type %}website{% endblock %}">
+<meta property="og:site_name" content="{{ sitio.nombre }}">
+<meta property="og:locale" content="{% if es %}es_MX{% else %}en_US{% endif %}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:title" content="{% block og_title %}{{ sitio.nombre }}{% endblock %}">
+<meta property="og:description" content="{% block og_description %}{{ sitio|campo:'seo_description' }}{% endblock %}">
+{% block og_image %}{% imagen_og sitio as og %}{% if og %}<meta property="og:image" content="{{ og }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">{% endif %}{% endblock %}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="{{ sitio.color_texto }}">
+{% if sitio.google_verification %}<meta name="google-site-verification" content="{{ sitio.google_verification }}">{% endif %}
+{% if sitio.bing_verification %}<meta name="msvalidate.01" content="{{ sitio.bing_verification }}">{% endif %}
+<link rel="icon" href="{% static 'images/favicon.svg' %}" type="image/svg+xml">
+<link rel="preload" href="{% static 'fonts/Transcend-Black.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{% static 'fonts/GothamBook.woff2' %}" as="font" type="font/woff2" crossorigin>
+{% block precarga %}{% endblock %}
+<link rel="stylesheet" href="{% static 'css/fuentes.css' %}?v={{ static_version }}">
+<link rel="stylesheet" href="{% static 'css/aura.css' %}?v={{ static_version }}">
+{# Colores que vienen del admin #}
+<style>:root{--texto:{{ sitio.color_texto }};--arena:{{ sitio.color_arena }};--dorado:{{ sitio.color_dorado }}}</style>
+{% block page_style %}{% endblock %}
+{% jsonld jsonld %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<a class="saltar" href="#main">{% tr "Skip to content" "Ir al contenido" %}</a>
+{% include "auraApp/partials/_iconos.html" %}
+{% include "auraApp/partials/_header.html" %}
+<main id="main">
+{% block body %}{% endblock %}
+</main>
+{% block newsletter %}{% include "auraApp/partials/_newsletter.html" %}{% endblock %}
+{% include "auraApp/partials/_footer.html" %}
+<script src="{% static 'js/aura.js' %}?v={{ static_version }}" defer{% if recaptcha_site_key %} data-recaptcha="{{ recaptcha_site_key }}"{% endif %}></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>
